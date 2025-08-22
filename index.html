@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Card Generator</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <h1>Profile Card Generator</h1>
+
+  <div class="container">
+    <!-- Form -->
+    <div class="form-box">
+      <h2>Fill Out Your Info</h2>
+      <form id="formProfile">
+        <label>Full Name</label>
+        <input type="text" id="txtName" placeholder="Enter name">
+
+        <label>Job Title</label>
+        <input type="text" id="txtJob" placeholder="Enter position/job">
+
+        <label>Short Bio</label>
+        <textarea id="txtBio" rows="3" placeholder="Write something..."></textarea>
+
+        <label>Favorite Color</label>
+        <input type="color" id="favColor">
+
+        <button type="submit">Generate Card</button>
+      </form>
+    </div>
+
+    <!-- Card -->
+    <div class="cardArea">
+      <h2>Preview</h2>
+      <div class="card" id="card">
+        <div class="cardHeader" id="cardHeader">
+          <div class="profilePic"></div>
+        </div>
+        <div class="cardBody">
+          <h3 id="cName">Your Name</h3>
+          <p id="cJob">Your Job</p>
+          <p id="cBio">Your bio will appear here...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("formProfile");
+    const txtName = document.getElementById("txtName");
+    const txtJob = document.getElementById("txtJob");
+    const txtBio = document.getElementById("txtBio");
+    const favColor = document.getElementById("favColor");
+
+    const cName = document.getElementById("cName");
+    const cJob = document.getElementById("cJob");
+    const cBio = document.getElementById("cBio");
+    const cardHeader = document.getElementById("cardHeader");
+    const card = document.getElementById("card");
+
+    const prevName = document.getElementById("prevName");
+    const prevJob = document.getElementById("prevJob");
+
+    const btnLike = document.getElementById("btnLike");
+    const likeNum = document.getElementById("likeNum");
+    let likes = 0;
+
+    // real-time update sa "card preview"
+    txtName.addEventListener("input", function(){
+        prevName.textContent = txtName.value;
+        cName.textContent = txtName.value; // update sa card
+    });
+
+    txtJob.addEventListener("input", function(){
+        prevJob.textContent = txtJob.value;
+        cJob.textContent = txtJob.value; // update sa card
+    });
+
+    txtBio.addEventListener("input", function(){
+        cBio.textContent = txtBio.value; // update sa card
+    });
+
+    favColor.addEventListener("input", function(){
+        cardHeader.style.backgroundColor = favColor.value;
+    });
+
+    // like button
+    btnLike.addEventListener("click", function(){
+        likes++;
+        likeNum.textContent = likes + " likes";
+    });
+
+    // hover effect sa card
+    card.addEventListener("mouseover", function(){
+        card.style.boxShadow = "0 0 15px rgba(0,0,0,0.3)";
+    });
+
+    card.addEventListener("mouseout", function(){
+        card.style.boxShadow = "none";
+    });
+</script>
+
+
+  <script src="index.js"></script>
+</body>
+</html>
